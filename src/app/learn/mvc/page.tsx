@@ -9,6 +9,8 @@ import PipelineDemo from '@/components/lesson/PipelineDemo';
 import StoreStepper from '@/components/lesson/StoreStepper';
 import EloquentDemo from '@/components/lesson/EloquentDemo';
 import BladeRoles from '@/components/lesson/BladeRoles';
+import Figure from '@/components/Figure';
+import FrameworkTranslate from '@/components/lesson/FrameworkTranslate';
 import Check, { type Question } from '@/components/lesson/Check';
 import { MarkDone } from '@/components/DoneMark';
 import { excerpt } from '@/lib/excerpt';
@@ -73,6 +75,10 @@ export default function MvcLesson() {
 
       <Section id="idea" n={1} title="What MVC means">
         <p>Picture a town-hall counter. A request arrives at reception, which decides who handles it. A security gate checks the badge. A clerk does the work: asks the archive keeper for records or files new ones, then has the printer produce a letter. Each person has one job, so a change to the letter layout never touches the archive.</p>
+        <p>The counter is an analogy. For comparison, here is how MDN draws any website whose pages are built by code. Follow the numbered steps once.</p>
+        <Figure id="dynamicServer" />
+        <FrameworkTranslate />
+        <p>Now the counter again, this time with Laravel’s names on it. Click each role.</p>
         <div className="widget">
           <span className="widget-title">The counter, as code</span>
           <HotspotDiagram nodes={nodes} edges={edges} width={1000} height={340} initial="ctrl" ariaLabel="MVC as a town hall counter" hint="Click a role to see its job in Laravel." />

@@ -51,6 +51,10 @@ export default function Home() {
             <Link href="/code">Code explorer</Link>
             <p>{chunkCount} annotated blocks across {FILES.length} files. Click a block to read the idea behind it.</p>
           </li>
+          <li>
+            <Link href="/practice">Practice</Link>
+            <p>Quiz, flashcards, fill-the-blank code in exam format, and order-the-steps puzzles.</p>
+          </li>
         </ol>
 
         <h2 className="section-title">Trails through the code</h2>

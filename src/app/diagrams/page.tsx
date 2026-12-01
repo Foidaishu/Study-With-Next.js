@@ -1,3 +1,4 @@
+import Figure from '@/components/Figure';
 import type { Metadata } from 'next';
 import ArchitectureMap from '@/components/diagrams/ArchitectureMap';
 import ErdDiagram from '@/components/diagrams/ErdDiagram';
@@ -108,6 +109,15 @@ export default function Diagrams() {
           relate, who may do what, and how the plain-PHP version became Laravel. Every box links to the code behind it.
         </p>
       </div>
+
+      <section id="generic" style={{ marginTop: 40 }}>
+        <h2 className="section-title">The generic picture first</h2>
+        <p className="muted" style={{ maxWidth: '62ch' }}>
+          Every dynamic website, Laravel included, follows this outline. The interactive diagrams below are the same story
+          with this project’s real files in place of the generic boxes.
+        </p>
+        <Figure id="dynamicServer" />
+      </section>
 
       <section id="request-path" className="widget" style={{ marginTop: 40 }}>
         <span className="widget-title">Request path</span>

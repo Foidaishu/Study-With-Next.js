@@ -9,6 +9,7 @@ const LINKS = [
   { href: '/learn/mvc', label: 'Laravel MVC' },
   { href: '/diagrams', label: 'Diagrams' },
   { href: '/code', label: 'Code explorer' },
+  { href: '/practice', label: 'Practice' },
   { href: '/sources', label: 'Sources' },
 ];
 

@@ -7,6 +7,7 @@ import StatusExplorer from '@/components/lesson/StatusExplorer';
 import ResourceShape from '@/components/lesson/ResourceShape';
 import AuthCompare from '@/components/lesson/AuthCompare';
 import ApiPlayground from '@/components/lesson/ApiPlayground';
+import Figure from '@/components/Figure';
 import Check, { type Question } from '@/components/lesson/Check';
 import { MarkDone } from '@/components/DoneMark';
 import { ROUTES } from '../../../data/routes';
@@ -67,13 +68,22 @@ export default function RestLesson() {
           <span className="widget-title">The restaurant model</span>
           <HotspotDiagram nodes={nodes} edges={edges} width={900} height={330} initial="http" ariaLabel="Restaurant analogy for client, HTTP, server and database" hint="Click a node to see what it stands for in a real request." />
         </div>
+        <p>Here is the same trip drawn by MDN, the web’s reference documentation. Read it left to right and back.</p>
+        <Figure id="chain" />
         <p>REST is a style for designing these menus. It asks for three habits. Name things with nouns (<code>/items</code>, not <code>/getItems</code>). Let the verb say the action. Keep each request self-contained, so the server needs nothing from the previous request except a proof of identity such as a token.</p>
       </Section>
 
       <Section id="http" n={2} title="HTTP messages">
         <p>HTTP is the format of the waiter’s notes. A request is a few lines of text: a start line with verb and path, some headers, and sometimes a body. A response has a status line, headers and a body. Nothing more.</p>
+        <Figure id="anatomy" />
+        <p>Now the real thing. These two diagrams show a GET request and the 200 response that answers it, so you can match the pieces to the diagram above.</p>
+        <Figure id="request" compact />
+        <Figure id="response" compact />
+        <p>Then try it yourself. Switch the verb, path and role in the widget and watch the message change.</p>
         <HttpAnatomy />
         <p>Headers are labelled key-value pairs that carry information about the message rather than its content. Laravel reads them for you: <code>$request-&gt;user()</code> uses the token or cookie, and <code>$request-&gt;expectsJson()</code> uses <code>Accept</code>.</p>
+        <Figure id="requestHeaders" compact />
+        <Figure id="responseHeaders" compact />
       </Section>
 
       <Section id="resources" n={3} title="Resources and verbs">

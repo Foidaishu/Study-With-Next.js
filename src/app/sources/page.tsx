@@ -42,8 +42,9 @@ export default function Sources() {
     <div className="wrap" style={{ paddingTop: 32 }}>
       <h1 style={{ fontSize: 'clamp(2rem,4vw,3rem)' }}>Sources</h1>
       <p className="muted" style={{ maxWidth: '60ch', marginTop: 12 }}>
-        The diagrams on this site are drawn for this project, so none of them depend on third-party images. These pages
-        are the references used to write the lessons, and the best places to go deeper.
+        The interactive diagrams are drawn for this project. The reference figures in the lessons are MDN Web
+        Docs diagrams, loaded from MDN’s servers with a credit under each one (MDN content is by Mozilla contributors,
+        CC BY-SA 2.5). These pages are the references used to write the lessons, and the best places to go deeper.
       </p>
       {GROUPS.map((g) => (
         <section key={g.title}>
