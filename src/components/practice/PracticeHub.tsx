@@ -5,6 +5,7 @@ import QuizBank from './QuizBank';
 import Flashcards from './Flashcards';
 import CodeFill from './CodeFill';
 import OrderSteps from './OrderSteps';
+import ReviewBlocks from './ReviewBlocks';
 import { CARDS, QUESTIONS } from '@/data/practice';
 
 const TABS = [
@@ -12,6 +13,7 @@ const TABS = [
   { id: 'cards', label: 'Flashcards', note: `${CARDS.length} terms` },
   { id: 'fill', label: 'Fill the code', note: 'exam format' },
   { id: 'order', label: 'Order the steps', note: 'request journeys' },
+  { id: 'review', label: 'Review', note: 'blocks you missed' },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
@@ -38,6 +40,7 @@ export default function PracticeHub() {
       {tab === 'cards' && <Flashcards />}
       {tab === 'fill' && <CodeFill />}
       {tab === 'order' && <OrderSteps />}
+      {tab === 'review' && <ReviewBlocks />}
     </div>
   );
 }

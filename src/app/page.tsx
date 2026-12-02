@@ -12,7 +12,9 @@ export default function Home() {
     <>
       <div className="wrap-wide">
         <section className="hero">
-          <h1>Learn REST and Laravel MVC from a real inventory app</h1>
+          <p className="eyebrow"><span />REST API · Laravel MVC · a real inventory app</p>
+          <h1>Learn <em>REST</em> and Laravel <em>MVC</em> from real code</h1>
+          <div className="hero-start" aria-hidden="true">start<i>↓</i></div>
           <p className="lede">
             This site teaches the basics first, then walks through the actual code of the team’s Laravel inventory system.
             Click any block of code to read what it does and why.

@@ -117,7 +117,7 @@ export default function ErdDiagram() {
             >
               <rect className="box" x={t.x} y={t.y} width={t.w} height={h} rx="3" style={active ? { fill: 'var(--tape-soft)', strokeWidth: 3 } : undefined} />
               <rect x={t.x} y={t.y} width={t.w} height={HEAD} fill={active ? 'var(--tape)' : 'var(--ink)'} />
-              <text x={t.x + 12} y={t.y + 20} style={{ fill: active ? '#111' : 'var(--paper)', fontWeight: 800, fontSize: 14 }}>{t.id === 'tokens' ? 'personal_access_tokens' : t.id}</text>
+              <text x={t.x + 12} y={t.y + 20} style={{ fill: active ? 'var(--on-tape)' : 'var(--paper)', fontWeight: 800, fontSize: 14 }}>{t.id === 'tokens' ? 'personal_access_tokens' : t.id}</text>
               {t.cols.map((col, i) => (
                 <g key={col.name}>
                   <text className={`erd-col${col.pk ? ' pk' : ''}${col.fk ? ' fk' : ''}`} x={t.x + 12} y={t.y + HEAD + i * ROW + 15}>

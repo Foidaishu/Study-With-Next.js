@@ -1,5 +1,5 @@
 {
-  "name": "inventory-lab",
+  "name": "study-with-nextjs",
   "version": "1.0.0",
   "private": true,
   "description": "Interactive study guide for the Laravel inventory system: REST basics, Laravel MVC, diagrams and a clickable code explorer.",

@@ -10,6 +10,16 @@ import { TRAIL_BY_ID } from '@/data/trails';
 import { codeHref } from '@/lib/paths';
 import { Rich } from '@/lib/rich';
 
+type Rating = 'got' | 'partly' | 'missed';
+interface Saved { rating: Rating; title: string; file: string; chunk: string }
+const PKEY = 'inventory-lab:predict';
+function readSaved(): Record<string, Saved> {
+  try { return JSON.parse(window.localStorage.getItem(PKEY) ?? '{}'); } catch { return {}; }
+}
+function writeSaved(v: Record<string, Saved>) {
+  try { window.localStorage.setItem(PKEY, JSON.stringify(v)); } catch { /* storage blocked */ }
+}
+
 interface FileInfo {
   path: string;
   title: string;
@@ -49,6 +59,25 @@ export default function Viewer({ file, lines, chunks, slice }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
   const [trail, setTrail] = useState<{ id: string; step: number } | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const [predict, setPredict] = useState(false);
+  const [guesses, setGuesses] = useState<Record<string, string>>({});
+  const [revealed, setRevealed] = useState<Set<string>>(new Set());
+  const [saved, setSaved] = useState<Record<string, Saved>>({});
+
+  useEffect(() => {
+    setSaved(readSaved());
+    try { setPredict(window.localStorage.getItem('inventory-lab:predict-on') === '1'); } catch { /* ignore */ }
+  }, []);
+  const togglePredict = (on: boolean) => {
+    setPredict(on);
+    try { window.localStorage.setItem('inventory-lab:predict-on', on ? '1' : '0'); } catch { /* ignore */ }
+  };
+  const rate = (c: ResolvedChunk, rating: Rating) => {
+    const next = { ...saved, [`${file.path}#${c.id}`]: { rating, title: c.title, file: file.path, chunk: c.id } };
+    setSaved(next);
+    writeSaved(next);
+  };
+  const ratingOf = (id: string) => saved[`${file.path}#${id}`]?.rating;
 
   const chunkById = useMemo(() => new Map(chunks.map((c) => [c.id, c])), [chunks]);
   const current = selected ? chunkById.get(selected) ?? null : null;
@@ -136,6 +165,7 @@ export default function Viewer({ file, lines, chunks, slice }: Props) {
             role="button"
             tabIndex={0}
             aria-pressed={selected === c.id}
+            data-rating={ratingOf(c.id)}
             aria-label={`${c.title} (${c.concept}), lines ${c.from} to ${c.to}`}
             style={{ ['--cc' as string]: color }}
             onClick={() => select(selected === c.id ? null : c.id)}
@@ -204,7 +234,15 @@ export default function Viewer({ file, lines, chunks, slice }: Props) {
 
       <div className="viewer-grid">
         <div>
-          {chunks.length > 0 && <p className="hint-bar">Click a coloured block to read what it does.</p>}
+          {chunks.length > 0 && (
+            <div className="predict-bar">
+              <span>Click a coloured block to open it.</span>
+              <span className="seg" role="group" aria-label="Predict first">
+                <button type="button" aria-pressed={!predict} onClick={() => togglePredict(false)}>Read</button>
+                <button type="button" aria-pressed={predict} onClick={() => togglePredict(true)}>Predict first</button>
+              </span>
+            </div>
+          )}
           <div className="codepane">
             <div className="codepane-scroll">
               <div className="code-lines">{rows}</div>
@@ -222,7 +260,35 @@ export default function Viewer({ file, lines, chunks, slice }: Props) {
                 </div>
                 <button className="close-x" onClick={() => select(null)} aria-label="Close explanation">Close</button>
               </div>
+              {predict && !revealed.has(current.id) ? (
+                <div className="panel-body">
+                  <div className="predict-card">
+                    <h3>Predict first</h3>
+                    <p>Read the highlighted code. In your own words, what does this block do, and why might the team have written it this way? A rough guess is fine. Guessing first is what makes the explanation stick.</p>
+                    <textarea
+                      aria-label="Your guess"
+                      value={guesses[current.id] ?? ''}
+                      onChange={(e) => setGuesses({ ...guesses, [current.id]: e.target.value })}
+                      placeholder="I think this…"
+                    />
+                    <div className="row">
+                      <button type="button" className="btn sm tape" onClick={() => setRevealed(new Set(revealed).add(current.id))}>Reveal the explanation</button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
               <div className="panel-body">
+                {predict && (
+                  <>
+                    {guesses[current.id]?.trim() && <blockquote className="guess-quote"><small>Your guess</small>{guesses[current.id]}</blockquote>}
+                    <div className="rate-row" role="group" aria-label="How close was your guess">
+                      <span>How close was it?</span>
+                      {([['got', 'Right'], ['partly', 'Partly'], ['missed', 'Missed it']] as [Rating, string][]).map(([r, l]) => (
+                        <button key={r} type="button" className={`btn sm${ratingOf(current.id) === r ? ' tape' : ' ghost'}`} aria-pressed={ratingOf(current.id) === r} onClick={() => rate(current, r)}>{l}</button>
+                      ))}
+                    </div>
+                  </>
+                )}
                 <div className="sec idea"><h3>The idea</h3><p><Rich text={current.idea} /></p></div>
                 <div className="sec"><h3>How it works here</h3><p><Rich text={current.how} /></p></div>
                 {current.why && <div className="sec"><h3>Why it is written this way</h3><p><Rich text={current.why} /></p></div>}
@@ -255,6 +321,7 @@ export default function Viewer({ file, lines, chunks, slice }: Props) {
                   </div>
                 )}
               </div>
+              )}
               {chunks.length > 1 && (
                 <div className="nav2">
                   <button className="btn sm ghost" disabled={idx <= 0} onClick={() => select(chunks[idx - 1].id, { scroll: true })}>Previous block</button>
@@ -274,7 +341,7 @@ export default function Viewer({ file, lines, chunks, slice }: Props) {
                       {chunks.map((c) => (
                         <li key={c.id}>
                           <button style={{ ['--cc' as string]: colorOf(c.concept) }} onClick={() => select(c.id, { scroll: true })}>
-                            {c.title}
+                            {c.title}{ratingOf(c.id) ? ` ${ratingOf(c.id) === 'got' ? '✓' : ratingOf(c.id) === 'partly' ? '~' : '✗'}` : ''}
                           </button>
                         </li>
                       ))}
