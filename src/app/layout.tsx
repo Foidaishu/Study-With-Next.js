@@ -5,10 +5,27 @@ import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SideRail from '@/components/SideRail';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://study-with-next-js.vercel.app';
+const DESCRIPTION =
+  'Interactive study guide: REST API basics, Laravel MVC and a clickable walkthrough of the inventory system code.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: 'Study with Next.js', template: '%s | Study with Next.js' },
-  description:
-    'Interactive study guide: REST API basics, Laravel MVC and a clickable walkthrough of the inventory system code.',
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Study with Next.js',
+    title: 'Study with Next.js: REST and Laravel MVC from real code',
+    description: DESCRIPTION,
+    url: '/',
+    locale: 'en',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Study with Next.js: REST and Laravel MVC from real code',
+    description: DESCRIPTION,
+  },
 };
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--ff-display', display: 'swap' });

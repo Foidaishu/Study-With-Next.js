@@ -1,0 +1,1 @@
+Study with Next.js: an interactive guide to REST APIs and Laravel MVC, with clickable code and diagrams
